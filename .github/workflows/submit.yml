@@ -11,6 +11,9 @@ permissions:
 jobs:
   submit:
     uses: ./.github/workflows/submit-reusable.yml
+    # The job's environment secrets (SUBMIT_ENV, SENTRY_AUTH_TOKEN) reach a called workflow only
+    # when the caller passes secrets. The reusable workflow names each secret it reads.
+    secrets: inherit
     with:
       environment: build-package
       edition: base

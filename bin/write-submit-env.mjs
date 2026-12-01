@@ -22,7 +22,7 @@ const submitEnv = process.env.SUBMIT_ENV ?? "";
 
 if (submitEnv.trim() === "") {
   fail(
-    `The ${environment} environment has no SUBMIT_ENV secret. Set it with: gh secret set SUBMIT_ENV --env ${environment} < .env.submit.${edition}`
+    `SUBMIT_ENV is empty. Check that the ${environment} environment has it (set it with: gh secret set SUBMIT_ENV --env ${environment} < .env.submit.${edition}) and that the calling workflow passes secrets: inherit.`
   );
 }
 

@@ -42,10 +42,10 @@ on:
         required: true
     secrets:
       SUBMIT_ENV:
-        description: "Not passed by the callers. The value is the secret of the job's environment: the contents of that edition's .env.submit.<edition> file."
+        description: "The secret of the job's environment, which the callers pass with secrets: inherit: the contents of that edition's .env.submit.<edition> file."
         required: false
       SENTRY_AUTH_TOKEN:
-        description: "Not passed by the callers. The value is the secret of the job's environment, which takes precedence."
+        description: "The secret of the job's environment, which the callers pass with secrets: inherit."
         required: false
 
 permissions:
